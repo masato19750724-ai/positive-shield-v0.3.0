@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Positive Shield v0.3.0 — コメント欄に、入国審査を。</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #fcfaf6;
+      --surface-soft: #eef3ee;
+      --border: #ddd7c9;
+      --text: #343d38;
+      --text-muted: #5d6962;
+      --accent: #6b8e78;
+      --accent-hover: #587864;
+      --accent-soft: #e2ece4;
+      --earth: #a89984;
+      --earth-soft: #efe9de;
+      --sumi: #2c312e;
+      --sumi-soft: #ebeae5;
+      --sumi-border: #cfcdc5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .wrap {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 38px 28px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(52, 61, 56, 0.05);
+    }
+
+    .shield-mark {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      display: block;
+    }
+
+    .version-pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid #c7d9cb;
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    .sub-catch {
+      margin: 0 0 18px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--accent-hover);
+    }
+
+    .lead {
+      margin: 0 auto 26px;
+      max-width: 640px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 12px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: var(--earth-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 13px 22px;
+      border-radius: 12px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #e5decb;
+    }
+
+    .meta-note {
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .sha-line {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    section.card {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 26px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      color: var(--text);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .example-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .example-box {
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .example-before {
+      background: var(--sumi-soft);
+      border: 1px solid var(--sumi-border);
+      color: var(--sumi);
+    }
+
+    .example-after {
+      background: var(--surface-soft);
+      border: 1px solid #d5e1d7;
+      color: var(--text);
+    }
+
+    .example-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .example-before .example-tag {
+      background: #dcdad3;
+      color: var(--sumi);
+    }
+
+    .example-after .example-tag {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+
+    .example-text {
+      margin: 0;
+      font-size: 0.93rem;
+      line-height: 1.7;
+    }
+
+    .example-note {
+      margin: 10px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .feature-box {
+      background: var(--surface-soft);
+      border: 1px solid #d5e1d7;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .feature-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      color: var(--accent-hover);
+    }
+
+    .feature-box p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    ol.steps {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    ol.steps li {
+      margin-bottom: 10px;
+      font-size: 0.94rem;
+    }
+
+    code {
+      background: var(--earth-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.86em;
+      color: #4b4338;
+    }
+
+    .notice-box {
+      background: var(--earth-soft);
+      border: 1px solid #dcd3c2;
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-size: 0.89rem;
+      color: var(--text);
+    }
+
+    .notice-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .notice-box li {
+      margin-bottom: 10px;
+      color: var(--text-muted);
+    }
+
+    .notice-box li:last-child {
+      margin-bottom: 0;
+    }
+
+    .notice-box strong {
+      color: var(--text);
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--accent-hover);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <svg class="shield-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M32 6L12 14V30C12 43.8 20.5 55.6 32 59C43.5 55.6 52 43.8 52 30V14L32 6Z" fill="#E2ECE4" stroke="#6B8E78" stroke-width="2.5"/>
+        <path d="M24 32.5L29.5 38L41 26.5" stroke="#587864" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="version-pill">Positive Shield v0.3.0 / 無料版・Chrome・Edge 拡張機能</div>
+      <h1>コメント欄に、入国審査を。</h1>
+      <p class="sub-catch">悪意は見せない。証拠は残す。心の主導権は、本人に。</p>
+      <p class="lead">
+        Positive Shield v0.3.0 は、YouTube ライブチャットおよび通常動画コメントの心ない言葉を原文のまま届かせない、静かなお守りシールドです。
+        画面上はやさしい「俳句・川柳」や「ツンデレ」へ無害化し、裏側では原文を SHA-256 ハッシュチェーン付きの<strong>改ざん検知可能な証拠保全ZIP</strong>として記録・出力できます。
+      </p>
+      <div class="cta-group">
+        <a class="btn-primary" href="https://github.com/masato19750724-ai/positive-shield-v0.3.0/releases/download/v0.3.0/Positive-Shield-v0.3.0.zip">Positive-Shield-v0.3.0.zip をダウンロード</a>
+        <a class="btn-secondary" href="https://github.com/masato19750724-ai/positive-shield-v0.3.0/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">GitHub Releases を開く</a>
+      </div>
+      <p class="meta-note">対応ブラウザ：Google Chrome / Microsoft Edge（Manifest V3・BYOK 方式・拡張機能本体無料）</p>
+      <p class="sha-line">ZIP SHA-256: <code>a58409c061f7e74025c398223d2272beb3a34a7d8f8dc5b05531c89e2a765f94</code></p>
+    </header>
+
+    <section class="card">
+      <h2>変換イメージ（静かな無害化と裏側での保全）</h2>
+      <div class="example-grid">
+        <div class="example-box example-before">
+          <span class="example-tag">受信時の原文例（墨色表示）</span>
+          <p class="example-text">「センスないし見ててつまらない。今すぐ配信やめたら？」</p>
+          <p class="example-note">※ 原文は直接見せずに裏側でハッシュチェーン記録します。</p>
+        </div>
+        <div class="example-box example-after">
+          <span class="example-tag">画面への変換表示例（俳句・川柳）</span>
+          <p class="example-text">「風そよぎ　好みはそれぞれ　道を行く」</p>
+          <p class="example-note">※ 「ツンデレ」モードへの切り替えも可能です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>v0.3.0 の主な機能</h2>
+      <div class="feature-grid">
+        <div class="feature-box">
+          <h3>俳句・川柳 / ツンデレ変換</h3>
+          <p>攻撃的・不快なコメントをリアルタイムで五・七・五の川柳やツンデレ表現へやわらげて表示します。</p>
+        </div>
+        <div class="feature-box">
+          <h3>ライブチャット＆通常動画対応</h3>
+          <p>YouTube ライブチャットのコメントだけでなく、通常動画のコメント欄にも対応しています。</p>
+        </div>
+        <div class="feature-box">
+          <h3>改ざん検知可能な証拠保全ZIP</h3>
+          <p>SHA-256 ハッシュチェーンおよび単一直列シーリング付きで記録。JSON・UTF-8 BOM付CSV・整合性マニフェストの3ファイルをワンクリックでZIP出力できます。</p>
+        </div>
+      </div>
+      <p class="example-note">※「ワイプ小窓バディ（お嬢様マスコット）」は次期 Pro 版アップデートでの実装予定であり、本無料版 v0.3.0 には含まれていません。</p>
+    </section>
+
+    <section class="card">
+      <h2>導入手順（約1分）</h2>
+      <ol class="steps">
+        <li>上のダウンロードボタンから <code>Positive-Shield-v0.3.0.zip</code> を取得し、右クリック「すべて展開」で任意のフォルダへ展開します（同梱の <code>README.txt</code> に全7章の取扱説明書・免責事項を記載しています）。</li>
+        <li>ブラウザで <code>chrome://extensions/</code>（Microsoft Edge は <code>edge://extensions/</code>）を開きます。</li>
+        <li>「デベロッパーモード（開発者モード）」を ON にします。</li>
+        <li>「パッケージ化されていない拡張機能を読み込む（Edge は「展開して読み込み」）」をクリックし、展開した <code>Positive-Shield-v0.3.0</code> フォルダ（<code>manifest.json</code> が入っているフォルダ）を選択します。</li>
+        <li>Google AI Studio（<code>https://aistudio.google.com/</code>）で取得したご自身の Gemini API キーを拡張機能の設定画面へ保存し、YouTube を開いてご利用ください。</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>データ送信（BYOK方式）・免責事項</h2>
+      <div class="notice-box">
+        <ul>
+          <li><strong>BYOK 方式および Gemini API へのコメント送信について：</strong>本製品は BYOK（Bring Your Own Key：利用者自身の Gemini API キーを使用）方式を採用しています。コメントの無害化変換処理を行うため、<strong>対象となるコメントテキストは Google Gemini API へ送信されます</strong>。API の利用料・利用制限・プライバシーポリシーは Google の定める条件に従います。なお、API キーや証拠ログが開発元のサーバーへ送信されることはありません。</li>
+          <li><strong>改ざん検知可能な証拠保全ZIPと法的効力について：</strong>本製品は SHA-256 ハッシュチェーンおよび単一直列シーリングにより、記録データの整合性検証および出力後の改ざん検知を支援します。ただし、本機能は技術的な検証支援を目的とするものであり、<strong>裁判での勝訴、証拠能力、証拠としての採用、法的効力を保証するものではありません</strong>。法的効力の最終判断は弁護士等の専門家および裁判所に委ねられます。</li>
+          <li><strong>AI 変換の性質について：</strong>AI 変換の性質上、原文の意味が変化する場合や、すべての不適切な表現を検出・変換できない場合があります。重要な判断を行う際は必ず原文をご確認ください。</li>
+          <li><strong>管理責任・利用範囲について：</strong>API キーおよびダウンロード後の証拠保全ZIPは利用者自身の責任で厳重に管理してください。コメントデータに含まれる第三者の個人情報・プライバシーの取り扱いについては、法令および各プラットフォームの利用規約を遵守してください。</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      Positive Shield v0.3.0 &mdash;
+      <a href="https://github.com/masato19750724-ai/positive-shield-v0.3.0" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+      &nbsp;|&nbsp;
+      <a href="https://github.com/masato19750724-ai/positive-shield-v0.3.0/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">Releases (v0.3.0)</a>
+    </footer>
+  </main>
+</body>
+</html>
